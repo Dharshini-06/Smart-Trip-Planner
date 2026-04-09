@@ -1,0 +1,4 @@
+Trip@12345Planner    database password
+sb_publishable_g-QqrAfwqOTb8HqxIBLAeg_R-T2NE8w    publishable key
+https://qiwntfslnpvotgdkvtdr.supabase.co    project URL
+Smarttripplanner@123

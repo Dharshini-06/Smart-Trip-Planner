@@ -1,0 +1,345 @@
+<!DOCTYPE html>
+<html lang="en">
+
+<head>
+    <meta charset="UTF-8">
+    <meta name="viewport" content="width=device-width, initial-scale=1.0">
+    <title>Jaipur - Smart Trip Planner</title>
+    <link href="https://fonts.googleapis.com/css2?family=Inter:wght@300;400;500;600;700;800&display=swap"
+        rel="stylesheet">
+    <link rel="stylesheet" href="https://cdnjs.cloudflare.com/ajax/libs/font-awesome/6.4.0/css/all.min.css">
+    <style>
+        :root {
+            --primary: #f43f5e;
+            --primary-gradient: linear-gradient(135deg, #f43f5e 0%, #fb923c 100%);
+            --bg-dark: #0f172a;
+            --text-main: #ffffff;
+            --text-muted: #94a3b8;
+            --glass-bg: rgba(255, 255, 255, 0.05);
+            --glass-border: rgba(255, 255, 255, 0.1);
+            --radius-lg: 24px;
+            --radius-sm: 12px;
+            --transition: all 0.3s cubic-bezier(0.4, 0, 0.2, 1);
+        }
+
+        * {
+            margin: 0;
+            padding: 0;
+            box-sizing: border-box;
+            font-family: 'Inter', sans-serif;
+        }
+
+        body {
+            background-color: var(--bg-dark);
+            color: var(--text-main);
+            line-height: 1.6;
+        }
+
+        .hero {
+            height: 60vh;
+            position: relative;
+            background: url('https://images.unsplash.com/photo-1599661046289-e31897846e41?auto=format&fit=crop&q=80&w=2000') no-repeat center center/cover;
+            display: flex;
+            align-items: center;
+            justify-content: center;
+            text-align: center;
+        }
+
+        .hero-overlay {
+            position: absolute;
+            top: 0;
+            left: 0;
+            width: 100%;
+            height: 100%;
+            background: linear-gradient(to bottom, rgba(15, 23, 42, 0.3), rgba(15, 23, 42, 0.95));
+        }
+
+        .hero-content {
+            position: relative;
+            z-index: 10;
+            padding: 0 5%;
+        }
+
+        .hero h1 {
+            font-size: 4rem;
+            font-weight: 800;
+            margin-bottom: 0.5rem;
+        }
+
+        .hero p {
+            font-size: 1.5rem;
+            color: #f43f5e;
+            font-weight: 600;
+        }
+
+        .container {
+            max-width: 1200px;
+            margin: -100px auto 5rem;
+            padding: 0 5%;
+            position: relative;
+            z-index: 20;
+        }
+
+        .main-grid {
+            display: grid;
+            grid-template-columns: 2fr 1fr;
+            gap: 2rem;
+        }
+
+        .glass-card {
+            background: rgba(30, 41, 59, 0.7);
+            backdrop-filter: blur(20px);
+            border: 1px solid var(--glass-border);
+            border-radius: var(--radius-lg);
+            padding: 2.5rem;
+            margin-bottom: 2rem;
+        }
+
+        h2 {
+            font-size: 2rem;
+            margin-bottom: 1.5rem;
+            background: var(--primary-gradient);
+            -webkit-background-clip: text;
+            background-clip: text;
+            -webkit-text-fill-color: transparent;
+        }
+
+        .places-list {
+            display: grid;
+            grid-template-columns: repeat(auto-fit, minmax(200px, 1fr));
+            gap: 1.5rem;
+        }
+
+        .place-item {
+            background: rgba(255, 255, 255, 0.03);
+            border: 1px solid var(--glass-border);
+            padding: 1rem;
+            border-radius: var(--radius-sm);
+            text-align: center;
+            transition: var(--transition);
+            display: flex;
+            align-items: center;
+            justify-content: center;
+            gap: 10px;
+            text-decoration: none;
+            color: inherit;
+        }
+
+        .place-item:hover {
+            background: rgba(255, 255, 255, 0.08);
+            border-color: var(--primary);
+            transform: translateY(-5px) scale(1.02);
+            cursor: pointer;
+        }
+
+        .info-row {
+            display: flex;
+            flex-wrap: wrap;
+            gap: 1.5rem;
+            margin-bottom: 1.5rem;
+        }
+
+        .info-tag {
+            display: flex;
+            align-items: center;
+            gap: 10px;
+            background: rgba(244, 63, 94, 0.1);
+            padding: 0.8rem 1.2rem;
+            border-radius: 50px;
+        }
+
+        .info-tag i {
+            color: var(--primary);
+        }
+
+        .sidebar {
+            position: sticky;
+            top: 100px;
+        }
+
+        .price-badge {
+            font-size: 2.5rem;
+            font-weight: 800;
+            color: white;
+            margin-bottom: 0.5rem;
+        }
+
+        .btn {
+            display: inline-flex;
+            align-items: center;
+            justify-content: center;
+            gap: 10px;
+            width: 100%;
+            padding: 1.2rem;
+            border-radius: 50px;
+            font-weight: 700;
+            text-decoration: none;
+            transition: var(--transition);
+            border: none;
+            cursor: pointer;
+        }
+
+        .btn-book {
+            background: var(--primary-gradient);
+            color: white;
+            box-shadow: 0 10px 30px rgba(244, 63, 94, 0.4);
+            margin-bottom: 1rem;
+        }
+
+        .btn-back {
+            background: rgba(255, 255, 255, 0.05);
+            color: white;
+            border: 1px solid var(--glass-border);
+        }
+
+        .itinerary-step {
+            display: flex;
+            gap: 1.5rem;
+            margin-bottom: 1.5rem;
+            position: relative;
+        }
+
+        .itinerary-step:not(:last-child)::after {
+            content: '';
+            position: absolute;
+            left: 12px;
+            top: 24px;
+            width: 2px;
+            height: calc(100% + 1rem);
+            background: var(--glass-border);
+        }
+
+        .step-dot {
+            width: 26px;
+            height: 26px;
+            background: #f43f5e;
+            border-radius: 50%;
+            z-index: 2;
+        }
+
+        .step-content strong {
+            color: #f43f5e;
+            display: block;
+        }
+
+        .stats {
+            display: flex;
+            gap: 2rem;
+            margin-top: 1rem;
+        }
+
+        .stat-item {
+            text-align: center;
+        }
+
+        .stat-item i {
+            font-size: 1.5rem;
+            color: #fbbf24;
+            display: block;
+        }
+
+        @media (max-width: 900px) {
+            .main-grid {
+                grid-template-columns: 1fr;
+            }
+        }
+    </style>
+</head>
+
+<body>
+    <section class="hero">
+        <div class="hero-overlay"></div>
+        <div class="hero-content">
+            <h1>Jaipur</h1>
+            <p>The Pink City of Rajasthan</p>
+        </div>
+    </section>
+
+    <div class="container">
+        <div class="main-grid">
+            <div class="content">
+                <div class="glass-card">
+                    <h2>About the Destination</h2>
+                    <p>Jaipur, the capital of Rajasthan, is a marvel of Mughal and Rajput architecture. Founded in 1727,
+                        the city is named "The Pink City" due to its distinct sunset-hued stone buildings. It is a land
+                        of majestic forts, royal palaces, and bustling bazaars famous for jewelry and textiles.</p>
+                </div>
+
+                <div class="glass-card">
+                    <h2>Famous Places to Visit</h2>
+                    <div class="places-list">
+                        <a href="https://www.google.com/maps/search/?api=1&query=Amer+Fort+Jaipur" target="_blank"
+                            class="place-item">📍 Amer Fort</a>
+                        <a href="https://www.google.com/maps/search/?api=1&query=Hawa+Mahal+Jaipur" target="_blank"
+                            class="place-item">📍 Hawa Mahal</a>
+                        <a href="https://www.google.com/maps/search/?api=1&query=City+Palace+Jaipur" target="_blank"
+                            class="place-item">📍 City Palace</a>
+                        <a href="https://www.google.com/maps/search/?api=1&query=Jantar+Mantar+Jaipur" target="_blank"
+                            class="place-item">📍 Jantar Mantar</a>
+                        <a href="https://www.google.com/maps/search/?api=1&query=Nahargarh+Fort+Jaipur" target="_blank"
+                            class="place-item">📍 Nahargarh Fort</a>
+                        <a href="https://www.google.com/maps/search/?api=1&query=Albert+Hall+Museum+Jaipur"
+                            target="_blank" class="place-item">📍 Albert Hall Museum</a>
+                    </div>
+                </div>
+
+                <div class="glass-card">
+                    <h2>Sample Day Itinerary</h2>
+                    <div class="itinerary-step">
+                        <div class="step-dot"></div>
+                        <div class="step-content">
+                            <strong>Morning: 08:30 AM</strong>
+                            <p>Explore the majestic Amer Fort with its intricate mirrors and royal halls before the
+                                midday sun.</p>
+                        </div>
+                    </div>
+                    <div class="itinerary-step">
+                        <div class="step-dot"></div>
+                        <div class="step-content">
+                            <strong>Afternoon: 01:00 PM</strong>
+                            <p>Stop for photos at Jal Mahal (Water Palace) and head for a royal Rajasthani Thali lunch
+                                near City Palace.</p>
+                        </div>
+                    </div>
+                    <div class="itinerary-step">
+                        <div class="step-dot"></div>
+                        <div class="step-content">
+                            <strong>Evening: 05:00 PM</strong>
+                            <p>Witness the sunset at Nahargarh Fort, offering a panoramic view of the entire Pink City
+                                glowing at dusk.</p>
+                        </div>
+                    </div>
+                </div>
+            </div>
+
+            <div class="sidebar">
+                <div class="glass-card">
+                    <p style="color: var(--text-muted);">Royal Heritage Tour</p>
+                    <div class="price-badge">₹2800</div>
+                    <p style="margin-bottom: 2rem;">Per Person All-Inclusive</p>
+
+                    <div class="info-row">
+                        <div class="info-tag"><i class="fas fa-clock"></i> 8 Hours</div>
+                        <div class="info-tag"><i class="fas fa-camera"></i> Guided</div>
+                    </div>
+
+                    <p><strong>Available Transport:</strong></p>
+                    <div class="info-row" style="margin-top: 10px;">
+                        <span><i class="fas fa-car"></i> Car</span>
+                        <span><i class="fas fa-shuttle-van"></i> Van</span>
+                    </div>
+
+                    <a href="#" class="btn btn-book">Book This Trip</a>
+                    <a href="explore.html" class="btn btn-back"><i class="fas fa-arrow-left"></i> Back to Explore</a>
+
+                    <div class="stats">
+                        <div class="stat-item"><i class="fas fa-star"></i> <span>4.7 Rating</span></div>
+                        <div class="stat-item"><i class="fas fa-users"></i> <span>15,000+ Happy</span></div>
+                    </div>
+                </div>
+            </div>
+        </div>
+    </div>
+</body>
+
+</html>
